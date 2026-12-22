@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ivanka Stella Audria — UI/UX Designer, Web Developer & Project Manager</title>
+  <meta name="description" content="Portfolio of Ivanka Stella Audria — UI/UX Designer, Web Developer & Project Manager in Jakarta. Live web products across fintech, beauty commerce, and institutional finance." />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Tema: ikuti pengaturan perangkat, atau pilihan terakhir pengunjung. Dijalankan sebelum render agar tidak berkedip -->
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            page:    'rgb(var(--page) / <alpha-value>)',
+            surface: 'rgb(var(--surface) / <alpha-value>)',
+            sunken:  'rgb(var(--sunken) / <alpha-value>)',
+            ink:     'rgb(var(--ink) / <alpha-value>)',
+            muted:   'rgb(var(--muted) / <alpha-value>)',
+            subtle:  'rgb(var(--subtle) / <alpha-value>)',
+            line:    'rgb(var(--line) / <alpha-value>)',
+            accent:  'rgb(var(--accent) / <alpha-value>)',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --page: 250 250 249;
+      --surface: 255 255 255;
+      --sunken: 244 243 240;
+      --ink: 20 20 19;
+      --muted: 87 85 80;
+      --subtle: 140 137 130;
+      --line: 231 229 224;
+      --accent: 79 70 229;
+      color-scheme: light;
+    }
+    :root.dark {
+      --page: 13 13 13;
+      --surface: 22 22 22;
+      --sunken: 30 30 30;
+      --ink: 240 240 237;
+      --muted: 168 166 160;
+      --subtle: 118 116 110;
+      --line: 44 44 42;
+      --accent: 129 140 248;
+      color-scheme: dark;
+    }
+
+    html { scroll-padding-top: 5rem; }
+    body {
+      background-color: rgb(var(--page));
+      color: rgb(var(--ink));
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    ::selection { background: rgb(var(--accent)); color: #fff; }
+
+    /* Scroll reveal (hanya aktif jika JS jalan) */
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      * { scroll-behavior: auto !important; }
+    }
+
+    /* Drawer */
+    #caseDrawer { transition: opacity .25s ease, visibility .25s ease; }
+    #caseDrawerPanel { transition: transform .35s cubic-bezier(.16,1,.3,1); }
+    #caseDrawer.closed { opacity: 0; visibility: hidden; pointer-events: none; }
+    #caseDrawer.closed #caseDrawerPanel { transform: translateX(100%); }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: rgb(var(--page)); }
+    ::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 9999px; }
+  </style>
+</head>
+<body>
+
+  <!-- Toast -->
+  <div id="toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-page text-xs font-medium px-4 py-2.5 rounded-full shadow-lg translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <span id="toastMessage">Copied</span>
+  </div>
+
+  <!-- ==================== NAV ==================== -->
+  <header class="sticky top-0 z-40 bg-page/80 backdrop-blur-md border-b border-line">
+    <nav class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="text-sm font-semibold tracking-tight text-ink">Ivanka Stella</a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm text-muted">
+        <a href="#work" class="hover:text-ink transition-colors">Work</a>
+        <a href="#behance" class="hover:text-ink transition-colors">Behance</a>
+        <a href="#experience" class="hover:text-ink transition-colors">Experience</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Toggle light / dark mode" class="w-9 h-9 rounded-full border border-line flex items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer">
+          <!-- moon (tampil di mode terang) -->
+          <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <!-- sun (tampil di mode gelap) -->
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+
+        <a href="#contact" class="inline-flex items-center bg-ink text-page text-sm font-medium px-4 h-9 rounded-full hover:opacity-85 transition-opacity">Contact me</a>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false" class="md:hidden w-9 h-9 rounded-full border border-line flex items-center justify-center text-muted hover:text-ink cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-line bg-page">
+      <div class="max-w-5xl mx-auto px-5 py-3 flex flex-col text-sm">
+        <a href="#work" class="mobile-link py-2.5 text-ink">Work</a>
+        <a href="#behance" class="mobile-link py-2.5 text-ink">Behance</a>
+        <a href="#experience" class="mobile-link py-2.5 text-ink">Experience</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="top" class="max-w-5xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-24 sm:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <div class="lg:col-span-7 reveal">
+          <p class="inline-flex items-center gap-2 text-sm text-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            UI/UX Designer · Web Developer · Project Manager
+          </p>
+
+          <h1 class="mt-6 text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.03em] leading-[1.07] text-ink">
+            Bridging <span class="font-serif italic font-normal text-accent">product strategy</span>, human-centered design &amp; front-end execution.
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+            UI/UX Designer with 4+ years across fintech, beauty commerce, and institutional web. Currently the <span class="font-medium text-ink">Project Manager for PocketRupee</span>, coordinating teams and vendors and keeping trackers, budgets, and documentation in order, and the <span class="font-medium text-ink">web developer</span> behind uatas.id. Backed by a <span class="font-medium text-ink">B.Sc. in Computer Information Systems (GPA 3.90/4.00)</span> from Universitas Negeri Jakarta.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href="#work" class="inline-flex items-center gap-2 bg-ink text-page text-sm font-medium px-6 h-11 rounded-full hover:opacity-85 transition-opacity">
+              Selected work <span aria-hidden="true">↓</span>
+            </a>
+            <a data-behance href="https://www.behance.net/ivankastella" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-ink hover:text-accent transition-colors">
+              View Behance ↗
+            </a>
+          </div>
+
+          <dl class="mt-12 pt-6 border-t border-line grid grid-cols-3 gap-4 max-w-md">
+            <div>
+              <dt class="text-xs text-subtle">Experience</dt>
+              <dd class="text-xl font-semibold text-ink mt-1">4+ yrs</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-subtle">GPA</dt>
+              <dd class="text-xl font-semibold text-ink mt-1">3.90<span class="text-sm font-normal text-subtle">/4.0</span></dd>
+            </div>
+            <div>
+              <dt class="text-xs text-subtle">Teams bridged</dt>
+              <dd class="text-xl font-semibold text-ink mt-1">4</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Portrait. FOTO: simpan di  assets/stella.jpg  (rasio 4:5, mis. 1000x1250px) -->
+        <div class="lg:col-span-5 reveal">
+          <figure class="m-0 max-w-sm mx-auto lg:max-w-none">
+            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-sunken border border-line">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="font-serif italic text-7xl text-subtle/50 select-none">IS</span>
+              </div>
+              <img src="assets/stella.jpg" alt="Foto Ivanka Stella Audria" width="1000" height="1250"
+                   class="absolute inset-0 w-full h-full object-cover object-top"
+                   onerror="this.style.display='none'">
+            </div>
+            <figcaption class="mt-3 flex items-center justify-between text-xs text-subtle">
+              <span>Ivanka Stella Audria</span>
+              <span>Jakarta, Indonesia</span>
+            </figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== WORK ==================== -->
+    <section id="work" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-t border-line">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12 reveal">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-accent">01 — Selected work</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-ink">Live <span class="font-serif italic font-normal">websites</span></h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
+        <article class="group flex flex-col reveal">
+          <a href="https://uatas.id/" target="_blank" rel="noopener noreferrer" aria-label="Open uatas.id" class="block">
+            <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-line bg-sunken">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="font-serif italic text-xl text-subtle">uatas.id</span>
+              </div>
+              <img data-site="https://uatas.id/" data-slug="uatas" alt="Website preview: uatas.id" loading="lazy"
+                   class="site-shot absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]">
+            </div>
+          </a>
+
+          <div class="mt-5 flex items-baseline justify-between gap-4">
+            <h3 class="text-xl font-semibold tracking-tight text-ink">UATAS Indonesia</h3>
+            <span class="text-xs text-subtle shrink-0">2024 – Present</span>
+          </div>
+          <p class="mt-1 text-xs text-subtle">Role: Web Developer</p>
+          <p class="mt-3 text-sm text-muted leading-relaxed">Web developer for the uatas.id website, turning requirements and designs into working pages.</p>
+          <p class="mt-3 text-xs text-subtle">Web Development · Fintech Platform</p>
+
+          <div class="mt-5 flex items-center gap-6 text-sm">
+            <a href="https://uatas.id/" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-accent transition-colors">Visit site ↗</a>
+            <button type="button" onclick="openCaseDrawer('uatas')" class="text-muted hover:text-ink transition-colors cursor-pointer">Case study →</button>
+          </div>
+        </article>
+
+        <article class="group flex flex-col reveal">
+          <a href="https://www.adakami.id/" target="_blank" rel="noopener noreferrer" aria-label="Open adakami.id" class="block">
+            <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-line bg-sunken">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="font-serif italic text-xl text-subtle">adakami.id</span>
+              </div>
+              <img data-site="https://www.adakami.id/" data-slug="adakami" alt="Website preview: adakami.id" loading="lazy"
+                   class="site-shot absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]">
+            </div>
+          </a>
+
+          <div class="mt-5 flex items-baseline justify-between gap-4">
+            <h3 class="text-xl font-semibold tracking-tight text-ink">AdaKami</h3>
+            <span class="text-xs text-subtle shrink-0">Sep 2022 – Jun 2024</span>
+          </div>
+          <p class="mt-1 text-xs text-subtle">Role: Creative &amp; Interface Designer · PT Pembiayaan Digital Indonesia</p>
+          <p class="mt-3 text-sm text-muted leading-relaxed">Redesigned website and mobile app interfaces to improve visual quality and consistency, while partnering with multiple departments to build unified visual style guidelines.</p>
+          <p class="mt-3 text-xs text-subtle">Design System · Mobile App UI · Brand Guidelines</p>
+
+          <div class="mt-5 flex items-center gap-6 text-sm">
+            <a href="https://www.adakami.id/" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-accent transition-colors">Visit site ↗</a>
+            <button type="button" onclick="openCaseDrawer('adakami')" class="text-muted hover:text-ink transition-colors cursor-pointer">Case study →</button>
+          </div>
+        </article>
+
+        <article class="group flex flex-col reveal">
+          <a href="https://lencirindonesia.com/" target="_blank" rel="noopener noreferrer" aria-label="Open lencirindonesia.com" class="block">
+            <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-line bg-sunken">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="font-serif italic text-xl text-subtle">lencirindonesia.com</span>
+              </div>
+              <img data-site="https://lencirindonesia.com/" data-slug="lencir" alt="Website preview: lencirindonesia.com" loading="lazy"
+                   class="site-shot absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]">
+            </div>
+          </a>
+
+          <div class="mt-5 flex items-baseline justify-between gap-4">
+            <h3 class="text-xl font-semibold tracking-tight text-ink">LENCIR Indonesia</h3>
+            <span class="text-xs text-subtle shrink-0">Live storefront</span>
+          </div>
+          <p class="mt-1 text-xs text-subtle">Role: UI/UX &amp; Web Designer</p>
+          <p class="mt-3 text-sm text-muted leading-relaxed">Crafted an editorial consumer beauty storefront with clean product merchandising, intuitive mobile navigation, and high-trust brand storytelling.</p>
+          <p class="mt-3 text-xs text-subtle">E-Commerce UI · Mobile-First · Brand Storytelling</p>
+
+          <div class="mt-5 flex items-center gap-6 text-sm">
+            <a href="https://lencirindonesia.com/" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-accent transition-colors">Visit site ↗</a>
+            <button type="button" onclick="openCaseDrawer('lencir')" class="text-muted hover:text-ink transition-colors cursor-pointer">Case study →</button>
+          </div>
+        </article>
+
+        <article class="group flex flex-col reveal">
+          <a href="https://koperasijasabhakti.co.id/" target="_blank" rel="noopener noreferrer" aria-label="Open koperasijasabhakti.co.id" class="block">
+            <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-line bg-sunken">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="font-serif italic text-xl text-subtle">koperasijasabhakti.co.id</span>
+              </div>
+              <img data-site="https://koperasijasabhakti.co.id/" data-slug="koperasi" alt="Website preview: koperasijasabhakti.co.id" loading="lazy"
+                   class="site-shot absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]">
+            </div>
+          </a>
+
+          <div class="mt-5 flex items-baseline justify-between gap-4">
+            <h3 class="text-xl font-semibold tracking-tight text-ink">Koperasi Jasa Bhakti</h3>
+            <span class="text-xs text-subtle shrink-0">UI/UX &amp; front-end build</span>
+          </div>
+          <p class="mt-1 text-xs text-subtle">Role: UI/UX Designer &amp; Front-End Web Developer</p>
+          <p class="mt-3 text-sm text-muted leading-relaxed">Designed and built a credible, accessible institutional web portal for Koperasi Jasa Bhakti—organizing savings, financing, and member services into an intuitive responsive experience.</p>
+          <p class="mt-3 text-xs text-subtle">Web Portal · Front-End Build · Accessibility</p>
+
+          <div class="mt-5 flex items-center gap-6 text-sm">
+            <a href="https://koperasijasabhakti.co.id/" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-accent transition-colors">Visit site ↗</a>
+            <button type="button" onclick="openCaseDrawer('koperasi')" class="text-muted hover:text-ink transition-colors cursor-pointer">Case study →</button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- PocketRupee: project management -->
+      <div class="mt-20 pt-12 border-t border-line reveal">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-4">
+            <p class="text-xs font-medium uppercase tracking-widest text-accent">Currently</p>
+            <h3 class="mt-3 text-2xl font-semibold tracking-tight text-ink">PocketRupee</h3>
+            <p class="mt-1 text-sm text-muted">Project Manager</p>
+          </div>
+          <div class="md:col-span-8">
+            <ul class="space-y-2.5 text-sm text-muted leading-relaxed list-disc pl-5">
+              <li>Facilitate cross-team discussions and drive follow-ups so decisions turn into clear action items.</li>
+              <li>Bridge local and international teams, keeping both sides aligned and informed.</li>
+              <li>Own vendor follow-up and invoice collection.</li>
+              <li>Keep records, files, and workflows organized and easy to find.</li>
+              <li>Build trackers and expense budgets that keep progress and spending visible to the team.</li>
+            </ul>
+            <div class="mt-5 flex flex-wrap items-center gap-2"><span class="text-xs text-subtle mr-1">Tools</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><span class="inline-flex items-center -space-x-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="#4285F4" class="shrink-0" aria-hidden="true" focusable="false"><path d="M14.727 6.727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zm-.545 10.455H7.09v-1.364h7.09v1.364zm2.727-3.273H7.091v-1.364h9.818v1.364zm0-3.273H7.091V9.273h9.818v1.363zM14.727 6h6l-6-6v6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#34A853" class="shrink-0" aria-hidden="true" focusable="false"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#FBBC04" class="shrink-0" aria-hidden="true" focusable="false"><path d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></svg></span>Google Workspace</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="#1E96EB" class="shrink-0" aria-hidden="true" focusable="false"><path d="M11.9948 1.3766c-.5962.0055-1.1835.3117-1.496.8633C9.3218 4.294 1.088 18.5025.1273 20.2343c-.3903.9368.1537 2.0479 1.131 2.3204.4061.1076.8337.0533 1.203.0664 5.3733.005 14.2336-.0065 19.6234 0 .1562.0029.4285-.0014.6583-.0664.709-.1974 1.2348-.8705 1.2558-1.6055.008-.2436-.0369-.4874-.125-.713-.1113-.2414-.1953-.3671-.287-.5312l-.545-.9434L14.321 3.656l-.5449-.9434-.2734-.4726c-.1236-.2046-.2846-.39-.4805-.5352-.3071-.2255-.6696-.3314-1.0274-.3281Zm.006 1.3008c.1467.0004.2936.0735.375.2148.1655.2769.6486 1.1385.8164 1.416 1.8312 3.1736 4.1148 7.1296 6.3047 10.9221L10.3581 5.0895c.329-.5697 1.1259-1.952 1.2676-2.1973v-.002c.0814-.1421.2287-.2133.375-.2128zm-2.213 3.4668 7.5548 7.8459c-.0189-.0085-.0377-.017-.0567-.0254L9.2858 8.5232c.0712-.622.1933-1.2419.3496-1.8555zM8.3698 8.535 4.2213 21.3203c-.5326-.0002-1.2787.0002-1.7598 0-.1099-.0007-.6827.0033-.7579-.004-.2804-.005-.478-.3305-.371-.5878.6398-1.1206 4.1786-7.2439 7.0372-12.1936Zm.8437 1.205 5.5743 3.4318-5.504-2.2774A9.1593 9.1593 0 0 1 9.2135 9.74zm-.8594 1.377-.6972 9.465c-.7194.3027-1.4733.537-2.2403.7247zm1.1524.9083 3.5528 1.2246h-3.086a7.1294 7.1294 0 0 1-.33-.7734c-.0508-.1501-.0956-.3-.1368-.4512zm-.5527.8516c.0161.0437.0318.0873.0488.1308l.834 6.338c-.3456.2621-.7092.496-1.088.707zm1.8652 1.168h2.3653c.18 0 .2928.1935.2031.3496l-1.1836 2.0488a.233.233 0 0 1-.4043 0h-.002l-1.1816-2.0488c-.0904-.1561.0224-.3496.203-.3496zm3.6778.0156a7.161 7.161 0 0 1 .832.0996 7.847 7.847 0 0 1 .463.1094l-2.8419 2.4668zm2.381.58a9.1839 9.1839 0 0 1 1.0566.5274l-5.879 3.1739zm-6.8889.2579 1.543 2.6719a7.1154 7.1154 0 0 1-.5039.67 7.8136 7.8136 0 0 1-.3223.3456zm8.965.9453c.2738.2038.5382.4222.797.6485l.9863 1.0234L10.028 20.168c.0195-.0135.0392-.0274.0586-.041zm2.4473 2.6856c.3799.6581.848 1.4656 1.1934 2.0645.0608.0998.0519.1041.0742.1367.0948.2291-.0458.5041-.2793.5742-.0303.0015-.0577.0146-.0918.0118-.0057.005-.129.0039-.2129.0039-3.7797-.001-8.9869-.0003-13.7893 0z"/></svg>AFFiNE</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BEHANCE ==================== -->
+    <section id="behance" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-t border-line">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12 reveal">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-accent">02 — Visual work</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-ink">Selected on <span class="font-serif italic font-normal">Behance</span></h2>
+        </div>
+        <a data-behance href="https://www.behance.net/ivankastella" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-ink hover:text-accent transition-colors">View all projects ↗</a>
+      </div>
+
+      <div id="behanceGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10"></div>
+    </section>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section id="experience" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-24 border-t border-line">
+      <div class="mb-12 reveal">
+        <p class="text-xs font-medium uppercase tracking-widest text-accent">03 — Background</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-ink">Career <span class="font-serif italic font-normal">progression</span></h2>
+      </div>
+
+      <div class="divide-y divide-line border-y border-line reveal">
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-8 gap-y-2">
+          <div class="text-sm text-subtle"><span class="block text-muted">Apr 2026 – Present</span><span class="block">Jakarta, Indonesia</span></div>
+          <div>
+            <h3 class="text-base font-semibold text-ink">Project Manager — UATAS</h3>
+            <ul class="mt-2 space-y-1.5 text-sm text-muted leading-relaxed list-disc pl-4"><li>Project manager for PocketRupee: facilitate cross-team discussions and drive follow-ups so decisions turn into clear action items.</li><li>Bridge local and international teams, keeping both sides aligned and informed.</li><li>Own vendor follow-up and invoice collection.</li><li>Keep records, files, and workflows organized and easy to find.</li><li>Build trackers and expense budgets that keep progress and spending visible to the team.</li><li>Work in Google Workspace and AFFiNE for planning, tracking, and documentation.</li></ul>
+          </div>
+        </div>
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-8 gap-y-2">
+          <div class="text-sm text-subtle"><span class="block text-muted">Jul 2025 – Mar 2026</span><span class="block">Indonesia</span></div>
+          <div>
+            <h3 class="text-base font-semibold text-ink">UI/UX Designer — UATAS</h3>
+            <ul class="mt-2 space-y-1.5 text-sm text-muted leading-relaxed list-disc pl-4"><li>Designed intuitive, user-centered interfaces with clear user flows and responsive layouts across desktop and mobile.</li><li>Developed wireframes, interactive prototypes, and high-fidelity interfaces while maintaining visual consistency and accessibility standards.</li></ul>
+          </div>
+        </div>
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-8 gap-y-2">
+          <div class="text-sm text-subtle"><span class="block text-muted">Sep 2024 – Jun 2025</span><span class="block">Indonesia</span></div>
+          <div>
+            <h3 class="text-base font-semibold text-ink">Creative Designer Group — UATAS</h3>
+            <ul class="mt-2 space-y-1.5 text-sm text-muted leading-relaxed list-disc pl-4"><li>Developed brand visuals, digital illustrations, visual identities, and marketing assets across digital and print platforms.</li></ul>
+          </div>
+        </div>
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-8 gap-y-2">
+          <div class="text-sm text-subtle"><span class="block text-muted">Apr 2024 – Jan 2025</span><span class="block">United States (Remote)</span></div>
+          <div>
+            <h3 class="text-base font-semibold text-ink">Social Media Specialist — Adapt Technology</h3>
+            <ul class="mt-2 space-y-1.5 text-sm text-muted leading-relaxed list-disc pl-4"><li>Managed Google Ads campaigns, audience targeting, ad creation, and performance optimization; coordinated with cross-functional US teams.</li></ul>
+          </div>
+        </div>
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-8 gap-y-2">
+          <div class="text-sm text-subtle"><span class="block text-muted">Sep 2022 – Jun 2024</span><span class="block">Indonesia</span></div>
+          <div>
+            <h3 class="text-base font-semibold text-ink">Creative Designer — PT Pembiayaan Digital Indonesia (AdaKami)</h3>
+            <ul class="mt-2 space-y-1.5 text-sm text-muted leading-relaxed list-disc pl-4"><li>Redesigned website and app interfaces to improve visual quality and consistency; collaborated across departments on new visual style guidelines.</li></ul>
+          </div>
+        </div>
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-8 gap-y-2">
+          <div class="text-sm text-subtle"><span class="block text-muted">Mar 2022 – Jun 2023</span><span class="block">Indonesia</span></div>
+          <div>
+            <h3 class="text-base font-semibold text-ink">Freelance UI/UX Designer — Nolla Tech</h3>
+            <ul class="mt-2 space-y-1.5 text-sm text-muted leading-relaxed list-disc pl-4"><li>Conducted user research and analyzed user feedback to identify pain points; partnered with product, engineering, and business teams.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 reveal">
+        <!-- Education -->
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-subtle">Education</p>
+          <h3 class="mt-3 text-2xl font-serif italic text-ink leading-snug">Bachelor of Computer Information System</h3>
+          <p class="mt-2 text-sm text-muted">Universitas Negeri Jakarta · Aug 2021 – Aug 2025</p>
+          <p class="mt-1 text-sm text-ink font-medium">GPA 3.90 / 4.00</p>
+          <p class="mt-4 text-sm text-muted leading-relaxed">Combining information systems engineering, SQL data literacy, and quantitative UX research with visual communication and agile product management.</p>
+        </div>
+
+        <!-- Toolkit -->
+        <div class="space-y-6">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-widest text-subtle">Design &amp; creative</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" class="shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#0acf83" d="M45.5 129c11.9 0 21.5-9.6 21.5-21.5V86H45.5C33.6 86 24 95.6 24 107.5S33.6 129 45.5 129zm0 0"/><path fill="#a259ff" d="M24 64.5C24 52.6 33.6 43 45.5 43H67v43H45.5C33.6 86 24 76.4 24 64.5zm0 0"/><path fill="#f24e1e" d="M24 21.5C24 9.6 33.6 0 45.5 0H67v43H45.5C33.6 43 24 33.4 24 21.5zm0 0"/><path fill="#ff7262" d="M67 0h21.5C100.4 0 110 9.6 110 21.5S100.4 43 88.5 43H67zm0 0"/><path fill="#1abcfe" d="M110 64.5c0 11.9-9.6 21.5-21.5 21.5S67 76.4 67 64.5 76.6 43 88.5 43 110 52.6 110 64.5zm0 0"/></svg>Figma</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" class="shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 128 128"><path fill="#300" d="M22.7 1.6h82.7c12.5 0 22.7 10.1 22.7 22.7v79.5c0 12.5-10.1 22.7-22.7 22.7H22.7C10.1 126.4 0 116.3 0 103.7V24.3C0 11.7 10.1 1.6 22.7 1.6"/><path fill="#ff9a00" d="M61.9 76.3H42l-4 12.5c-.1.5-.5.8-1 .7H27c-.6 0-.7-.3-.6-1l17.2-49.4c.2-.5.3-1.1.5-1.8.2-1.1.3-2.3.3-3.5-.1-.3.2-.5.4-.6h13.8c.4 0 .6.2.7.4l19.5 54.9c.2.6 0 .9-.5.9H67.1c-.4.1-.7-.2-.9-.6zM45.1 65.4h13.5c-.3-1.1-.7-2.5-1.2-3.8-.5-1.4-1-3-1.4-4.6-.5-1.7-1-3.3-1.5-4.9-.5-1.7-1-3.2-1.4-4.7-.4-1.5-.8-2.9-1.2-4.2h-.1c-.5 2.3-1.1 4.6-1.8 6.9-.8 2.6-1.6 5.2-2.5 7.9-.8 2.7-1.6 5.2-2.4 7.4m45.6-22.7c-1.8.1-3.5-.6-4.7-1.9-1.2-1.3-1.9-3.1-1.8-4.9-.1-1.8.6-3.5 1.9-4.7 1.3-1.2 3-1.9 4.7-1.9 2.1 0 3.7.6 4.9 1.9 1.2 1.3 1.8 3 1.8 4.7.1 1.8-.6 3.6-1.9 4.9-1.3 1.3-3.1 2-4.9 1.9m-6 46.3V47.9c0-.5.2-.7.7-.7H96c.5 0 .7.3.7.7V89c0 .6-.2.9-.7.9H85.5c-.5-.1-.8-.4-.8-.9"/></svg>Illustrator</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" class="shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#001e36" d="M22.667 1.6h82.666C117.867 1.6 128 11.733 128 24.267v79.466c0 12.534-10.133 22.667-22.667 22.667H22.667C10.133 126.4 0 116.267 0 103.733V24.267C0 11.733 10.133 1.6 22.667 1.6Z"/><path fill="#31a8ff" d="M45.867 33.333c-1.6 0-3.2 0-4.853.054-1.654.053-3.201.053-4.641.107-1.44.053-2.773.053-4.053.106-1.227.053-2.08.053-2.987.053-.373 0-.533.213-.533.587v54.88c0 .48.213.694.64.694h10.347c.373-.054.64-.374.586-.747v-17.12c1.013 0 1.76 0 2.294.053.533.053 1.386.053 2.666.053 4.374 0 8.374-.48 12-1.813 3.467-1.28 6.454-3.52 8.587-6.507 2.133-2.986 3.2-6.773 3.2-11.36 0-2.4-.426-4.693-1.226-6.933A16.98 16.98 0 0 0 64 39.36a19.049 19.049 0 0 0-7.147-4.374c-2.987-1.12-6.613-1.653-10.986-1.653Zm1.19 10.505c1.9.036 3.75.368 5.476 1.068 1.547.587 2.827 1.654 3.734 3.04a8.779 8.779 0 0 1 1.227 4.748c0 2.346-.534 4.16-1.654 5.493-1.174 1.333-2.667 2.347-4.373 2.827-1.974.64-4.054.959-6.134.959h-2.827c-.64 0-1.332-.053-2.079-.106v-17.92c.373-.054 1.12-.107 2.187-.053 1.013-.054 2.239-.054 3.626-.054.273-.007.546-.008.817-.002zm44.73 2.723c-3.787 0-6.934.586-9.44 1.866-2.293 1.067-4.267 2.773-5.6 4.906-1.173 1.974-1.814 4.16-1.814 6.454a11.447 11.447 0 0 0 1.227 5.44 13.809 13.809 0 0 0 4.054 4.533 32.629 32.629 0 0 0 7.573 3.84c2.613 1.013 4.373 1.813 5.227 2.506.853.694 1.28 1.387 1.28 2.134 0 .96-.587 1.867-1.44 2.24-.96.48-2.4.747-4.427.747-2.133 0-4.267-.267-6.294-.8a22.834 22.834 0 0 1-6.613-2.613c-.16-.107-.32-.16-.48-.053-.16.106-.213.319-.213.479v9.28c-.053.427.213.8.587 1.013a21.49 21.49 0 0 0 5.44 1.707c2.4.48 4.799.693 7.252.693 3.84 0 7.041-.586 9.654-1.706 2.4-.96 4.48-2.613 5.973-4.747a12.41 12.41 0 0 0 2.08-7.093 11.512 11.512 0 0 0-1.226-5.493c-1.014-1.814-2.454-3.307-4.214-4.427a38.625 38.625 0 0 0-8.213-3.894 48.784 48.784 0 0 1-3.787-1.76c-.693-.373-1.333-.853-1.813-1.44-.32-.427-.533-.906-.533-1.386 0-.48.16-1.013.426-1.44.374-.533.96-.907 1.653-1.067 1.014-.266 2.134-.427 3.2-.374 2.027 0 4 .267 5.974.694 1.814.373 3.52.96 5.12 1.814.213.106.48.106.96 0a.656.656 0 0 0 .267-.534v-8.693c0-.214-.054-.427-.107-.64-.107-.213-.32-.427-.533-.48A18.762 18.762 0 0 0 98.4 47.04a45.98 45.98 0 0 0-6.613-.48z"/></svg>Photoshop</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" class="shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#1F0740" d="M6.5 6.5h115v115H6.5z"/><path fill="#D490C5" d="M0 0v128h128V0H0zm121.5 121.5H6.5V6.5h115v115z"/><path fill="#D490C5" d="M103.5 59.2s-.6-14.6-16.5-14.6c-16 0-17.3 22-17.3 22v4.7S72.5 89.6 86 89.6s14.8-2.6 14.8-2.6v-8.1s-19.3 9.2-21.2-10h24v-9.7zm-9 2.4h-15s0-8.3 7.5-9.2c8.2 0 7.5 9.2 7.5 9.2zM50.5 29.9H38.4v3.8l-16 54.9h9.4l4.4-16.1H53l4.5 16.1h10.3L50.5 29.9zM38.2 63.1l6.4-24.5L51 63.1H38.2z"/></svg>After Effects</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" class="shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#470137" d="M22.667 1.6h82.666C117.867 1.6 128 11.733 128 24.267v79.466c0 12.534-10.133 22.667-22.667 22.667H22.667C10.133 126.4 0 116.267 0 103.733V24.267C0 11.733 10.133 1.6 22.667 1.6Z"/><path fill="#ff61f6" d="m67.307 34.4-16 26.4 17.066 28c.107.213.16.427.107.64s-.267.053-.587.107H55.68c-.853 0-1.44-.054-1.813-.587-1.12-2.24-2.294-4.427-3.414-6.667-1.12-2.186-2.346-4.426-3.626-6.72-1.28-2.293-2.56-4.586-3.84-6.933h-.107c-1.12 2.293-2.347 4.587-3.573 6.88a899.142 899.142 0 0 0-3.627 6.827c-1.227 2.24-2.453 4.533-3.68 6.72-.213.533-.64.586-1.227.586H19.04c-.213 0-.373.107-.373-.16a.74.74 0 0 1 .106-.586l16.587-27.2-16.16-27.36c-.16-.214-.213-.427-.107-.534.107-.16.32-.213.534-.213h12.106c.267 0 .534.053.747.107.213.106.373.266.533.48 1.014 2.293 2.187 4.586 3.414 6.88 1.28 2.293 2.506 4.533 3.84 6.773 1.28 2.24 2.453 4.48 3.573 6.773h.107c1.12-2.346 2.293-4.64 3.466-6.88 1.174-2.24 2.4-4.48 3.627-6.72 1.227-2.24 2.4-4.533 3.573-6.72.054-.213.16-.426.32-.533.214-.107.427-.16.694-.107H66.88a.491.491 0 0 1 .587.374c.053.053-.054.266-.16.373Zm24.64 56.267c-3.947.053-7.894-.747-11.467-2.4-3.36-1.547-6.133-4.107-8.053-7.254-1.974-3.253-2.934-7.306-2.934-12.16-.053-3.946.96-7.84 2.934-11.253 2.026-3.467 4.96-6.347 8.48-8.267 3.733-2.08 8.213-3.093 13.493-3.093.267 0 .64 0 1.12.053.48.054 1.013.054 1.653.107V29.547c0-.374.16-.587.534-.587h10.826c.267-.053.48.16.534.373v50.88c0 .96.053 2.027.106 3.2.107 1.12.16 2.187.214 3.094 0 .373-.16.693-.534.853a40.73 40.73 0 0 1-8.693 2.56c-2.72.48-5.44.747-8.213.747zM97.173 80V56.533c-.48-.106-.96-.213-1.44-.266a19.216 19.216 0 0 0-1.76-.107c-2.08 0-4.16.427-6.026 1.387a11.956 11.956 0 0 0-4.534 3.946c-1.173 1.707-1.76 4-1.76 6.774a14.863 14.863 0 0 0 .907 5.493c.533 1.44 1.333 2.72 2.4 3.787a9.214 9.214 0 0 0 3.627 2.133c1.44.48 2.933.693 4.426.693.8 0 1.547-.053 2.24-.106.694.053 1.28-.054 1.92-.267z"/></svg>Adobe XD</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" class="shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><g fill="#00c4cc"><path d="M59.39.152c-.484.051-1.995.23-3.328.387-5.374.613-11.468 2.227-16.816 4.48C19.891 13.106 5.324 30.849 1.305 51.2.359 56.04.129 58.418.129 64c0 7.195.715 12.16 2.61 18.434 6.195 20.53 22.323 36.632 42.906 42.851 6.195 1.871 11.187 2.586 18.355 2.586 7.195 0 12.16-.715 18.434-2.61 20.53-6.195 36.632-22.323 42.851-42.906 1.871-6.195 2.586-11.187 2.586-18.355 0-3.047-.152-6.527-.332-7.809-2.074-14.796-8.168-27.238-18.328-37.402C99.07 8.703 86.68 2.586 72.19.512c-1.996-.282-11.238-.54-12.8-.36zm-20.863 40.32c1.36.41 1.996.794 2.918 1.715 1.793 1.82 2.203 2.817 2.203 5.555 0 2.051-.078 2.434-.691 3.508-1.18 1.996-3.918 3.84-5.812 3.89-1.333.028-1.278-.562.18-2.097 1.945-2.023 2.226-2.79 2.226-5.813-.024-2.917-.383-3.914-1.739-4.734-1.128-.691-2.355-.64-4.148.203-4.66 2.23-9.703 9.653-11.672 17.258-2.613 10.137 2.02 18.25 9.649 16.867 2.226-.41 6.425-2.558 8.246-4.25 1.508-1.379 1.508-1.406 1.66-3.12.336-3.587 2.867-7.169 6.25-8.833 1.558-.77 1.945-.844 4.043-.844 1.996 0 2.457.102 3.43.637 3.097 1.77 2.457 5.89-.895 5.89-1.945 0-2.945-1-1.535-1.534 1.383-.512.867-2.434-.742-2.868-1.895-.488-4.047.793-5.403 3.25-1.64 2.97-1.715 6.504-.156 8.114 1.512 1.613 3.406.336 4.867-3.329.766-1.867 1.867-2.867 3.149-2.867 1.125 0 1.332.692.843 2.793-.718 3.25-.23 4.094 1.793 3.098.664-.309 1.766-1.023 2.43-1.535l1.254-1 .848-4.43c.922-4.965 1.277-5.633 3.172-5.988 1.82-.336 2.23.562 1.562 3.402l-.36 1.59 1.333-1.36c3.148-3.226 7.015-4.812 8.347-3.48.715.715.637 1.613-.386 4.785-.485 1.512-1.153 3.895-1.457 5.25-.461 2.047-.489 2.535-.23 2.868.82.972 3.327-.028 5.554-2.204l1.305-1.277.156-2.844c.152-3.277.457-4.453 1.328-5.504.82-.972 2.305-1.687 3.098-1.484.793.207.793.973.078 3.227-1 3.097-.895 10.238.129 10.238.41 0 2.507-2.2 3.84-4.043l.996-1.36-.793-.816c-1.383-1.46-1.715-2.406-1.715-4.789 0-1.738.129-2.379.562-3.227.719-1.328 1.844-2.3 3.176-2.687 1.406-.434 3.148.281 3.863 1.562.719 1.305.54 4.223-.383 6.223l-.664 1.457h.895c1.23 0 1.715-.305 3.918-2.379 1.152-1.101 2.484-2.05 3.48-2.511 3.918-1.84 8.528-.895 9.293 1.921.64 2.254-.765 3.84-3.226 3.66-1.766-.128-2.098-.59-1.074-1.456 1.843-1.54 0-3.508-2.637-2.793-1.434.386-3.047 1.996-3.89 3.867-1.692 3.738-.794 8.14 1.636 8.14.973 0 2.691-1.921 3.355-3.789.793-2.152 2.457-3.507 3.711-3.02.692.255.743.946.309 3.122-.488 2.383-.563 4.61-.18 5.633.153.382.614 1.101 1.051 1.586.816.921.844 1.254.152 1.691-.332.23-.77.129-1.843-.46-1.485-.77-2.766-2.153-3.227-3.458l-.281-.766-1.024.766c-.59.41-1.511.871-2.047 1.023-2.125.563-4.738-.894-5.964-3.351-.489-.95-.641-3.738-.282-4.813.204-.59.204-.59-.617-.18-.433.231-1.355.485-2.07.563-1.18.13-1.36.258-2.535 1.742-1.664 2.07-4.61 4.864-5.813 5.454-2.558 1.277-3.402.918-4.07-1.72l-.461-1.765-1.102.973c-1.406 1.23-4.222 2.715-5.836 3.074-1.535.332-3.175-.156-3.84-1.18-.995-1.535-.663-4.785.922-9.164 1.176-3.25.333-3.3-2.636-.203-2.203 2.328-3.149 3.992-3.762 6.578-.64 2.688-1.41 3.66-3.148 4.07-1.051.231-1.54-.41-1.332-1.816l.152-1.129-.973.668c-1.383.946-3.125 1.817-4.328 2.149-1.203.332-2.789-.024-3.172-.692-.691-1.175-.691-1.175-1.765-.332-2.332 1.895-5.66 1.356-7.348-1.152l-.54-.793-1.687 1.562c-4.867 4.454-10.957 6.45-15.464 5.067-5.735-1.738-8.907-6.656-8.856-13.746.024-7.117 3.172-14.617 8.473-20.172 2.996-3.125 5.812-4.969 8.68-5.66 2.07-.512 3.328-.485 5.296.129zm0 0"/><path d="M90.418 58.676c-.563.562-.356 2.816.36 4.25.359.742.742 1.332.87 1.332.102 0 .332-.59.512-1.309.64-2.66-.512-5.504-1.742-4.273zm0 0"/></g></svg>Canva</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-medium uppercase tracking-widest text-subtle">Front-end, data &amp; growth</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" class="shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></svg>HTML5</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" class="shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/><path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z"/><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"/><path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"/></svg>CSS3</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" class="shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z"/><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"/></svg>JavaScript</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-muted" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>SQL</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="#4285F4" class="shrink-0" aria-hidden="true" focusable="false"><path d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z"/></svg>Google Ads</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-medium uppercase tracking-widest text-subtle">Project management</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><span class="inline-flex items-center -space-x-1"><svg width="15" height="15" viewBox="0 0 24 24" fill="#4285F4" class="shrink-0" aria-hidden="true" focusable="false"><path d="M14.727 6.727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zm-.545 10.455H7.09v-1.364h7.09v1.364zm2.727-3.273H7.091v-1.364h9.818v1.364zm0-3.273H7.091V9.273h9.818v1.363zM14.727 6h6l-6-6v6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#34A853" class="shrink-0" aria-hidden="true" focusable="false"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#FBBC04" class="shrink-0" aria-hidden="true" focusable="false"><path d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></svg></span>Google Workspace</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full pl-2.5 pr-3 py-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="#1E96EB" class="shrink-0" aria-hidden="true" focusable="false"><path d="M11.9948 1.3766c-.5962.0055-1.1835.3117-1.496.8633C9.3218 4.294 1.088 18.5025.1273 20.2343c-.3903.9368.1537 2.0479 1.131 2.3204.4061.1076.8337.0533 1.203.0664 5.3733.005 14.2336-.0065 19.6234 0 .1562.0029.4285-.0014.6583-.0664.709-.1974 1.2348-.8705 1.2558-1.6055.008-.2436-.0369-.4874-.125-.713-.1113-.2414-.1953-.3671-.287-.5312l-.545-.9434L14.321 3.656l-.5449-.9434-.2734-.4726c-.1236-.2046-.2846-.39-.4805-.5352-.3071-.2255-.6696-.3314-1.0274-.3281Zm.006 1.3008c.1467.0004.2936.0735.375.2148.1655.2769.6486 1.1385.8164 1.416 1.8312 3.1736 4.1148 7.1296 6.3047 10.9221L10.3581 5.0895c.329-.5697 1.1259-1.952 1.2676-2.1973v-.002c.0814-.1421.2287-.2133.375-.2128zm-2.213 3.4668 7.5548 7.8459c-.0189-.0085-.0377-.017-.0567-.0254L9.2858 8.5232c.0712-.622.1933-1.2419.3496-1.8555zM8.3698 8.535 4.2213 21.3203c-.5326-.0002-1.2787.0002-1.7598 0-.1099-.0007-.6827.0033-.7579-.004-.2804-.005-.478-.3305-.371-.5878.6398-1.1206 4.1786-7.2439 7.0372-12.1936Zm.8437 1.205 5.5743 3.4318-5.504-2.2774A9.1593 9.1593 0 0 1 9.2135 9.74zm-.8594 1.377-.6972 9.465c-.7194.3027-1.4733.537-2.2403.7247zm1.1524.9083 3.5528 1.2246h-3.086a7.1294 7.1294 0 0 1-.33-.7734c-.0508-.1501-.0956-.3-.1368-.4512zm-.5527.8516c.0161.0437.0318.0873.0488.1308l.834 6.338c-.3456.2621-.7092.496-1.088.707zm1.8652 1.168h2.3653c.18 0 .2928.1935.2031.3496l-1.1836 2.0488a.233.233 0 0 1-.4043 0h-.002l-1.1816-2.0488c-.0904-.1561.0224-.3496.203-.3496zm3.6778.0156a7.161 7.161 0 0 1 .832.0996 7.847 7.847 0 0 1 .463.1094l-2.8419 2.4668zm2.381.58a9.1839 9.1839 0 0 1 1.0566.5274l-5.879 3.1739zm-6.8889.2579 1.543 2.6719a7.1154 7.1154 0 0 1-.5039.67 7.8136 7.8136 0 0 1-.3223.3456zm8.965.9453c.2738.2038.5382.4222.797.6485l.9863 1.0234L10.028 20.168c.0195-.0135.0392-.0274.0586-.041zm2.4473 2.6856c.3799.6581.848 1.4656 1.1934 2.0645.0608.0998.0519.1041.0742.1367.0948.2291-.0458.5041-.2793.5742-.0303.0015-.0577.0146-.0918.0118-.0057.005-.129.0039-.2129.0039-3.7797-.001-8.9869-.0003-13.7893 0z"/></svg>AFFiNE</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full px-3 py-1.5">Trackers &amp; budget sheets</span><span class="inline-flex items-center gap-2 text-xs text-muted border border-line rounded-full px-3 py-1.5">Vendor follow-up</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-medium uppercase tracking-widest text-subtle">Languages</p>
+            <p class="mt-3 text-sm text-ink">Bahasa Indonesia (Native) · English (Advanced)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28 border-t border-line">
+      <div class="max-w-2xl reveal">
+        <p class="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-accent">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Open for opportunities
+        </p>
+        <h2 class="mt-4 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-ink">
+          Let’s ship <span class="font-serif italic font-normal text-accent">impactful products</span> together.
+        </h2>
+        <p class="mt-5 text-base text-muted leading-relaxed">
+          Available for Project Manager, Product Manager, or UI/UX Product Designer roles in Jakarta or remote international teams.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 reveal">
+        <button type="button" onclick="copyToClipboard('ivankastella88@gmail.com', 'Email copied')" class="text-left border border-line rounded-2xl p-5 hover:border-ink/40 transition-colors cursor-pointer group">
+          <span class="block text-xs text-subtle">Email · click to copy</span>
+          <span class="mt-1.5 block text-sm font-medium text-ink break-all group-hover:text-accent transition-colors">ivankastella88@gmail.com</span>
+        </button>
+        <a href="https://wa.me/6281905003663" target="_blank" rel="noopener noreferrer" class="border border-line rounded-2xl p-5 hover:border-ink/40 transition-colors group">
+          <span class="block text-xs text-subtle">WhatsApp</span>
+          <span class="mt-1.5 block text-sm font-medium text-ink group-hover:text-accent transition-colors">+62 819-0500-3663 ↗</span>
+        </a>
+        <a data-behance href="https://www.behance.net/ivankastella" target="_blank" rel="noopener noreferrer" class="border border-line rounded-2xl p-5 hover:border-ink/40 transition-colors group">
+          <span class="block text-xs text-subtle">Visual portfolio</span>
+          <span class="mt-1.5 block text-sm font-medium text-ink group-hover:text-accent transition-colors">Behance ↗</span>
+        </a>
+      </div>
+
+      <div class="mt-16 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-subtle">
+        <span>© 2026 Ivanka Stella Audria · Jakarta, Indonesia</span>
+        <span>Project Management × UI/UX × Front-End</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CASE STUDY DRAWER ==================== -->
+  <div id="caseDrawer" class="closed fixed inset-0 z-50 flex justify-end bg-black/50" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div id="caseDrawerPanel" class="bg-page border-l border-line w-full max-w-xl h-full overflow-y-auto p-6 sm:p-10 flex flex-col justify-between">
+      <div id="drawerContent" class="space-y-7"></div>
+      <div class="pt-6 mt-10 border-t border-line flex items-center justify-between">
+        <button type="button" onclick="closeCaseDrawer()" class="text-sm text-muted hover:text-ink cursor-pointer">← Back</button>
+        <a id="drawerLiveBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-ink text-page text-sm font-medium px-5 h-10 rounded-full hover:opacity-85 transition-opacity">
+          <span>Visit live site</span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       PENGATURAN — ubah bagian ini saja
+       ===================================================================== */
+
+    // Link profil Behance. PASTIKAN usernamenya benar (cek di browser).
+    const BEHANCE_PROFILE = 'https://www.behance.net/ivankastella';
+
+    // Project Behance yang mau ditampilkan.
+    // Cara isi: buka satu project di Behance, salin URL-nya (…/gallery/123456789/Nama-Project).
+    //  - Tanpa "cover"  -> tampil sebagai embed resmi Behance (otomatis).
+    //  - Dengan "cover" -> tampil sebagai gambar milikmu (simpan di assets/), klik membuka project.
+    // Contoh:
+    //   { url: 'https://www.behance.net/gallery/123456789/Nama-Project', title: 'Nama Project' },
+    //   { url: 'https://www.behance.net/gallery/987654321/Project-Lain', title: 'Project Lain', cover: 'assets/behance-2.jpg' },
+    const BEHANCE_PROJECTS = [
+    ];
+
+    /* ===================================================================== */
+
+    // 1. Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    // 2. Behance links + grid
+    document.querySelectorAll('a[data-behance]').forEach(a => a.href = BEHANCE_PROFILE);
+
+    (function renderBehance() {
+      const grid = document.getElementById('behanceGrid');
+      if (!BEHANCE_PROJECTS.length) {
+        grid.className = 'block';
+        grid.innerHTML = `
+          <div class="border border-line rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+            <div class="max-w-md">
+              <h3 class="text-xl font-semibold text-ink">Branding, illustration &amp; visual case studies</h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed">Full visual projects and process breakdowns live on my Behance profile.</p>
+            </div>
+            <a href="${BEHANCE_PROFILE}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 bg-ink text-page text-sm font-medium px-6 h-11 rounded-full hover:opacity-85 transition-opacity">Open Behance ↗</a>
+          </div>`;
+        return;
+      }
+      grid.innerHTML = BEHANCE_PROJECTS.map(p => {
+        const id = (p.url.match(/gallery\/(\d+)/) || [])[1];
+        const title = p.title || '';
+        if (p.cover || !id) {
+          return `
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="group block">
+              <div class="aspect-[4/3] rounded-xl overflow-hidden border border-line bg-sunken">
+                ${p.cover ? `<img src="${p.cover}" alt="${title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.style.display='none'">` : ''}
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-4 text-sm">
+                <span class="font-medium text-ink">${title}</span>
+                <span class="text-subtle group-hover:text-ink transition-colors">Behance ↗</span>
+              </div>
+            </a>`;
+        }
+        return `
+          <div>
+            <div class="relative w-full overflow-hidden rounded-xl border border-line bg-sunken" style="aspect-ratio:404/316">
+              <iframe src="https://www.behance.net/embed/project/${id}?ilo0=1" title="${title || 'Behance project'}" loading="lazy" allowfullscreen allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" class="absolute inset-0 w-full h-full"></iframe>
+            </div>
+            ${title ? `<div class="mt-3 flex items-center justify-between gap-4 text-sm"><span class="font-medium text-ink">${title}</span><a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-subtle hover:text-ink transition-colors">Open ↗</a></div>` : ''}
+          </div>`;
+      }).join('');
+    })();
+
+    // 4. Case study drawer
+    const caseData = {
+      uatas: {
+        tag: 'Fintech Platform · 2024 – Present',
+        title: 'UATAS Indonesia (uatas.id)',
+        role: 'Web Developer',
+        summary: 'Website for the UATAS fintech platform.',
+        bullets: ['Developed the website as web developer, turning requirements and designs into working pages.'],
+        url: 'https://uatas.id/', urlLabel: 'Visit uatas.id'
+      },
+      adakami: {
+        tag: 'Digital Lending Fintech · Sep 2022 – Jun 2024',
+        title: 'AdaKami (adakami.id)',
+        role: 'Creative & Interface Designer',
+        summary: 'Improving visual quality and cross-platform consistency across customer-facing web and mobile app touchpoints while unifying visual guidelines across departments.',
+        bullets: [
+          'Redesigned website and mobile app interfaces to improve clarity, visual polish, and usability.',
+          'Delivered cohesive graphics across web, social media, and print brand campaigns.',
+          'Partnered across internal departments to establish unified visual style guidelines.',
+          'Managed multiple concurrent design and campaign deliverables under strict deadlines.'
+        ],
+        url: 'https://www.adakami.id/', urlLabel: 'Visit adakami.id'
+      },
+      lencir: {
+        tag: 'Consumer Beauty & E-Commerce · Live Storefront',
+        title: 'LENCIR Indonesia (lencirindonesia.com)',
+        role: 'UI/UX & Web Designer',
+        summary: 'Creating an editorial yet conversion-focused beauty storefront that communicates botanical brand storytelling seamlessly on mobile devices.',
+        bullets: [
+          'Crafted a warm botanical design system, product merchandising layouts, and responsive mobile UI.',
+          'Structured storefront navigation, product discovery hierarchy, and checkout readiness.',
+          'Balanced editorial brand storytelling with clear conversion triggers.'
+        ],
+        url: 'https://lencirindonesia.com/', urlLabel: 'Visit lencirindonesia.com'
+      },
+      koperasi: {
+        tag: 'Institutional Financial Portal · Live Web Build',
+        title: 'Koperasi Jasa Bhakti (koperasijasabhakti.co.id)',
+        role: 'UI/UX Designer & Front-End Web Developer',
+        summary: 'Presenting cooperative savings, financing, and membership services in an approachable, high-trust digital portal accessible across desktop and mobile.',
+        bullets: [
+          'Designed and developed the full institutional web interface, navigation system, and service overview pages.',
+          'Translated institutional service structures into clear user-facing information architecture.',
+          'Ensured complete front-end responsiveness and cross-browser reliability.'
+        ],
+        url: 'https://koperasijasabhakti.co.id/', urlLabel: 'Visit koperasijasabhakti.co.id'
+      }
+    };
+
+    function openCaseDrawer(key) {
+      const data = caseData[key];
+      if (!data) return;
+      document.getElementById('drawerContent').innerHTML = `
+        <div class="flex items-center justify-between gap-4">
+          <span class="text-xs font-medium uppercase tracking-widest text-accent">${data.tag}</span>
+          <button type="button" onclick="closeCaseDrawer()" aria-label="Close" class="w-8 h-8 rounded-full border border-line text-muted hover:text-ink flex items-center justify-center text-xs cursor-pointer">✕</button>
+        </div>
+        <div>
+          <h3 id="drawerTitle" class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">${data.title}</h3>
+          <p class="mt-2 text-sm text-muted">Role: ${data.role}</p>
+        </div>
+        <div class="border border-line rounded-2xl p-5">
+          <p class="text-xs font-medium uppercase tracking-widest text-subtle">Context</p>
+          <p class="mt-2 text-sm text-ink leading-relaxed">${data.summary}</p>
+        </div>
+        <div>
+          <h4 class="text-xs font-medium uppercase tracking-widest text-accent">What I did</h4>
+          <ul class="mt-3 space-y-2 text-sm text-muted list-disc pl-5 leading-relaxed">${data.bullets.map(i => `<li>${i}</li>`).join('')}</ul>
+        </div>`;
+      const live = document.getElementById('drawerLiveBtn');
+      live.href = data.url;
+      live.querySelector('span').textContent = data.urlLabel;
+      document.getElementById('caseDrawer').classList.remove('closed');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCaseDrawer() {
+      document.getElementById('caseDrawer').classList.add('closed');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('caseDrawer').addEventListener('click', e => { if (e.target.id === 'caseDrawer') closeCaseDrawer(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCaseDrawer(); });
+
+    // 5. Mobile menu
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      mobileBtn.setAttribute('aria-expanded', open);
+    });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // 6. Copy + toast
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('translate-y-16', 'opacity-0'), 2400);
+    }
+    function copyToClipboard(text, message) {
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(message); } catch (e) { showToast('Could not copy'); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(message), fallback);
+      } else { fallback(); }
+    }
+
+    // 7. Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 8. Website previews: assets/<slug>.jpg -> screenshot otomatis (mShots) -> placeholder
+    document.querySelectorAll('img.site-shot').forEach(img => {
+      const sources = [
+        `assets/${img.dataset.slug}.jpg`,
+        `https://s.wordpress.com/mshots/v1/${encodeURIComponent(img.dataset.site)}?w=1280&h=800`
+      ];
+      let i = 0;
+      const next = () => { if (i < sources.length) img.src = sources[i++]; else img.style.display = 'none'; };
+      img.onerror = next;
+      next();
+    });
+  </script>
+</body>
+</html>
